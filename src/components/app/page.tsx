@@ -15,14 +15,14 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function Panel({ title, action, children, className }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-lg border bg-card", className)}>
+    <section className={cn("rounded-md border bg-card shadow-none", className)}>
       {title && (
-        <div className="flex items-center justify-between gap-2 border-b px-4 py-2.5">
-          <h2 className="text-sm font-medium">{title}</h2>
+        <div className="flex items-center justify-between gap-2 border-b bg-muted/25 px-4 py-3">
+          <h2 className="text-[13px] font-semibold tracking-tight">{title}</h2>
           {action}
         </div>
       )}
-      <div className="p-4">{children}</div>
+      <div className="p-4 md:p-5">{children}</div>
     </section>
   );
 }
