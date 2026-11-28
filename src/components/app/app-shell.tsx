@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Boxes, Database, FlaskConical, GitCompare, LayoutDashboard, Plus, Search, Settings } from "lucide-react";
+import { Boxes, Database, FlaskConical, GitCompare, LayoutDashboard, Moon, Plus, Search, Settings, Sun } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
   SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
@@ -11,7 +11,7 @@ import { Toaster } from "@/components/ui/sonner";
 import {
   CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
 } from "@/components/ui/command";
-import { initStore, useStore } from "@/lib/store";
+import { actions, initStore, useStore } from "@/lib/store";
 import { DemoBadge } from "./status-badge";
 
 const NAV = [
@@ -150,7 +150,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur">
           <SidebarTrigger aria-label="Toggle navigation" />
           <div className="min-w-0 flex-1"><GlobalSearch /></div>
-          <DemoBadge className="shrink-0" />
+          <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0" aria-label={state.settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={state.settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} onClick={() => actions.updateSettings({ theme: state.settings.theme === "dark" ? "light" : "dark" })}>
+            {state.settings.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </Button>
+          <DemoBadge className="hidden shrink-0 sm:inline-flex" />
           <Button asChild size="sm" className="h-8 shrink-0">
             <Link to="/experiments/new"><Plus className="size-3.5" /><span className="hidden sm:inline">New experiment</span></Link>
           </Button>
