@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Info, Plus, X } from "lucide-react";
-import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Field, PageHeader, Panel } from "@/components/app/page";
 import { actions, newId, useStore } from "@/lib/store";
 import { f1Score } from "@/lib/metrics";
+import { experimentSchema } from "@/lib/experiment-schema";
 import { RUN_STATUSES, type RunStatus } from "@/lib/types";
 
 export const Route = createFileRoute("/experiments/new")({
@@ -26,18 +26,7 @@ export const Route = createFileRoute("/experiments/new")({
   component: NewExperiment,
 });
 
-const ratio = (l: string) => z.coerce.number({ message: `${l} must be a number` }).min(0, `${l} must be between 0 and 1`).max(1, `${l} must be between 0 and 1`);
-const schema = z.object({
-  name: z.string().trim().min(3, "Name must be at least 3 characters").max(80),
-  modelId: z.string().min(1, "Choose a model"),
-  datasetId: z.string().min(1, "Choose a dataset"),
-  status: z.enum(["queued", "running", "completed", "failed"]),
-  author: z.string().trim().min(1, "Enter who ran the evaluation").max(60),
-  accuracy: ratio("Accuracy"), precision: ratio("Precision"), recall: ratio("Recall"),
-  latencyMs: z.coerce.number({ message: "Latency must be a number" }).positive("Latency must be greater than 0").max(100000),
-  durationMin: z.coerce.number({ message: "Duration must be a number" }).min(0).max(100000),
-  notes: z.string().max(2000),
-});
+
 type Form = Record<keyof z.infer<typeof schema>, string>;
 type Key = keyof Form;
 
@@ -58,7 +47,7 @@ function NewExperiment() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const res = schema.safeParse(form);
+    const res = experimentSchema.safeParse(form);
     const errs: Partial<Record<Key | "params", string>> = {};
     if (!res.success) for (const i of res.error.issues) { const k = i.path[0] as Key; errs[k] ??= i.message; }
     const filled = params.filter((x) => x.k.trim() || x.v.trim());
