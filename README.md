@@ -1,5 +1,7 @@
 # ModelBench
 
+**Live demo:** [Open ModelBench](https://modelbench-mocha.vercel.app/)
+
 **An ML model evaluation and experiment tracking dashboard.**
 
 ModelBench gives ML engineers one workspace to organize datasets, register model versions, record experiment runs, inspect evaluation metrics, and compare results.
