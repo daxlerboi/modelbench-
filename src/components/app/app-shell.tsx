@@ -68,7 +68,7 @@ function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <div className="rounded-md border border-warning/30 bg-warning/5 p-2 text-[11px] leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">
+        <div className="rounded-md border bg-muted/50 p-2 text-[11px] leading-snug text-muted-foreground group-data-[collapsible=icon]:hidden">
           <DemoBadge className="mb-1" />
           <p>Metrics are seeded or manually entered. No training backend is connected.</p>
         </div>
@@ -147,7 +147,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-background px-3">
           <SidebarTrigger aria-label="Toggle navigation" />
           <div className="min-w-0 flex-1"><GlobalSearch /></div>
           <Button type="button" variant="ghost" size="icon" className="size-8 shrink-0" aria-label={state.settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={state.settings.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} onClick={() => actions.updateSettings({ theme: state.settings.theme === "dark" ? "light" : "dark" })}>
@@ -158,7 +158,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link to="/experiments/new"><Plus className="size-3.5" /><span className="hidden sm:inline">New experiment</span></Link>
           </Button>
         </header>
-        <main className={state.settings.density === "compact" ? "p-4 md:p-6" : "p-5 md:p-8"}>
+        <main className={state.settings.density === "compact" ? "p-4 md:p-6" : "p-5 md:p-7"}>
           {ready ? children : (
             <div className="space-y-4" aria-busy="true" aria-label="Loading workspace">
               <Skeleton className="h-7 w-48" />
