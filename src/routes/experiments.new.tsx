@@ -27,7 +27,7 @@ export const Route = createFileRoute("/experiments/new")({
 });
 
 
-type Form = Record<keyof z.infer<typeof schema>, string>;
+type Form = Record<keyof typeof experimentSchema.shape, string>;
 type Key = keyof Form;
 
 function NewExperiment() {
