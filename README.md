@@ -15,7 +15,9 @@ ModelBench gives ML engineers one workspace to organize datasets, register model
 - **Experiment tracking** — searchable, filterable and sortable runs with status, model, dataset, accuracy, precision, recall, F1 and inference latency.
 - **Run details** — metric summaries, parameter values, notes, run metadata and an illustrative confusion matrix.
 - **Run comparison** — compare 2–5 experiments side by side, inspect metric charts and identify per-metric winners.
+- **Hugging Face model discovery** — search live public Hub models, inspect downloads, likes, task, library and license metadata, then import metadata into the local model registry.
 - **Model registry** — register and edit models, frameworks, tasks, versions and lifecycle status.
+- **Hugging Face dataset discovery** — search live public Hub datasets, inspect popularity, task and license metadata, then import metadata into the local dataset registry.
 - **Dataset registry** — organize datasets, versions, row/feature counts, task types, split ratios and notes.
 - **Manual experiment records** — add a run by selecting a model and dataset and entering hyperparameters and metrics. F1 is calculated from precision and recall.
 - **Settings** — workspace profile, theme, density and demo-data reset.
@@ -95,6 +97,12 @@ Open the local URL printed by Vite (the project is configured for port `8080`).
 └── vite.config.ts
 ```
 
+## Hugging Face Hub integration
+
+ModelBench queries the public Hugging Face Hub read API directly from the browser for model and dataset discovery. This requires no Hugging Face token, paid inference provider, model download, remote compute job, or external AI builder subscription. Search results are live Hub metadata; importing a repository stores metadata in this browser only. It does not download model weights or dataset files, create an inference endpoint, or run evaluation. Imported datasets intentionally show zero/unknown row, feature, and split counts until their files are inspected.
+
+Hub downloads and likes are popularity metadata, not model-quality benchmark scores. The existing comparison and experiment views continue to display seeded or manually entered metrics, clearly distinguished from real evaluation results.
+
 ## Data and persistence
 
 The prototype uses a small client-side store and saves changes to the browser's `localStorage` under the key `modelbench:v1`. The initial workspace is populated with sample models, datasets and experiment runs. Changes made in one browser are local to that browser; there is no shared account or remote database in this version.
@@ -107,7 +115,7 @@ No application secrets or external API keys are required for the current prototy
 
 ## Current limitations
 
-- No model training, inference or automated evaluation execution.
+- No model training, inference or automated evaluation execution yet; Hugging Face discovery is metadata-only.
 - No backend database, authentication or multi-user synchronization.
 - Metrics are sample/demo values or manually entered records.
 - Confusion matrices are estimates for visualization only.
