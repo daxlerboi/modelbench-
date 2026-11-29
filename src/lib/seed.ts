@@ -18,23 +18,8 @@ const runs: RunSeed[] = [
 
 export const SEED_STATE: AppState = {
   version: 1,
-  settings: { displayName: "Demo User", workspace: "Acme ML", theme: "dark", density: "compact" },
-  models: [
-    { id: "mdl-fraud-xgb", name: "fraud-xgb", framework: "XGBoost", task: "Binary classification", version: "2.3.0", status: "production", description: "Gradient-boosted fraud scorer for card transactions.", createdAt: "2026-08-12T10:00:00Z" },
-    { id: "mdl-fraud-mlp", name: "fraud-mlp", framework: "PyTorch", task: "Binary classification", version: "0.4.1", status: "staging", description: "Feed-forward network challenger to fraud-xgb.", createdAt: "2026-09-20T10:00:00Z" },
-    { id: "mdl-churn-lgbm", name: "churn-lgbm", framework: "LightGBM", task: "Binary classification", version: "1.1.0", status: "production", description: "Telco customer churn propensity.", createdAt: "2026-07-03T10:00:00Z" },
-    { id: "mdl-intent-bert", name: "intent-distilbert", framework: "Hugging Face Transformers", task: "Text classification", version: "1.0.2", status: "staging", description: "Support ticket intent router (14 intents).", createdAt: "2026-09-30T10:00:00Z" },
-    { id: "mdl-credit-logreg", name: "credit-logreg", framework: "scikit-learn", task: "Binary classification", version: "0.9.0", status: "archived", description: "Logistic regression credit default baseline.", createdAt: "2026-06-15T10:00:00Z" },
-  ],
-  datasets: [
-    { id: "ds-fraud", name: "fraud-transactions", version: "2.1", rows: 284807, features: 30, task: "Binary classification", split: { train: 70, val: 15, test: 15 }, notes: "Highly imbalanced (~0.17% positive). PCA-anonymised features.", createdAt: "2026-08-01T10:00:00Z" },
-    { id: "ds-churn", name: "churn-telco", version: "1.3", rows: 7043, features: 21, task: "Binary classification", split: { train: 80, val: 10, test: 10 }, notes: "Monthly snapshot; ~26% churn rate.", createdAt: "2026-06-20T10:00:00Z" },
-    { id: "ds-intent", name: "support-tickets-intent", version: "3.0", rows: 48210, features: 1, task: "Text classification", split: { train: 80, val: 10, test: 10 }, notes: "Free-text tickets labelled with 14 intents. PII scrubbed.", createdAt: "2026-09-10T10:00:00Z" },
-    { id: "ds-loan", name: "loan-default", version: "1.0", rows: 121500, features: 46, task: "Binary classification", split: { train: 70, val: 15, test: 15 }, notes: "Application-time features only to avoid leakage.", createdAt: "2026-05-30T10:00:00Z" },
-  ],
-  experiments: runs.map(({ m, ...r }) => ({
-    ...r,
-    source: "seed",
-    metrics: { accuracy: m[0], precision: m[1], recall: m[2], f1: f1Score(m[1], m[2]), latencyMs: m[3] },
-  })),
+  settings: { displayName: "User", workspace: "My Workspace", theme: "dark", density: "compact" },
+  models: [],
+  datasets: [],
+  experiments: [],
 };
