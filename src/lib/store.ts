@@ -21,15 +21,27 @@ function set(next: AppState) {
 
 export function initStore() {
   if (snap.ready) return;
-  let state = SEED_STATE;
+  let state: AppState = SEED_STATE;
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as AppState;
-      if (parsed.version === 1) state = parsed;
+      if (parsed.version === 1) {
+        // Remove the old bundled demo records while preserving user-created
+        // models, datasets, experiments and Hugging Face imports.
+        const seedModelIds = new Set(["mdl-fraud-xgb", "mdl-fraud-mlp", "mdl-churn-lgbm", "mdl-intent-bert", "mdl-credit-logreg"]);
+        const seedDatasetIds = new Set(["ds-fraud", "ds-churn", "ds-intent", "ds-loan"]);
+        state = {
+          ...parsed,
+          models: parsed.models.filter((m) => !seedModelIds.has(m.id)),
+          datasets: parsed.datasets.filter((d) => !seedDatasetIds.has(d.id)),
+          experiments: parsed.experiments.filter((e) => e.source !== "seed"),
+        };
+        localStorage.setItem(KEY, JSON.stringify(state));
+      }
     }
   } catch {
-    /* corrupt data: fall back to seed */
+    /* corrupt data: start with an empty workspace */
   }
   snap = { state, ready: true };
   listeners.forEach((l) => l());
