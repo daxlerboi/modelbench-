@@ -44,7 +44,7 @@ function Overview() {
   const modelName = (id: string) => models.find((m) => m.id === id)?.name ?? "Unknown";
 
   const realExperiments = experiments.filter((e) => e.source !== "seed");
-  const realModels = models.filter((m) => !m.id.startsWith("mdl-"));
+  const realModels = models;
   const trend = useMemo(() => realExperiments
     .filter((e) => e.status === "completed" || e.status === "running")
     .slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt))
@@ -71,7 +71,7 @@ function Overview() {
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi label="Experiments" value={String(realExperiments.length)} sub={`${completed} completed`} icon={FlaskConical} />
         <Kpi label="Registered models" value={String(realModels.length)} sub={`${realModels.filter((m) => m.status === "production").length} in production`} icon={Boxes} />
-        <Kpi label="Datasets" value={String(datasets.filter((d) => !d.id.startsWith("ds-")).length)} sub="Registered datasets" icon={Database} />
+        <Kpi label="Datasets" value={String(datasets.length)} sub="Registered datasets" icon={Database} />
         <Kpi label="Best F1" value={best ? best.metrics.f1.toFixed(3) : "—"} sub={best ? best.name : "No completed runs"} icon={Trophy} />
       </div>
 
