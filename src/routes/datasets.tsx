@@ -10,6 +10,7 @@ import { DatasetDialog } from "@/components/app/dataset-dialog";
 import { ConfirmDelete } from "@/components/app/confirm-delete";
 import { actions, useStore } from "@/lib/store";
 import { TASKS } from "@/lib/types";
+import { HuggingFaceHub } from "@/components/app/huggingface-hub";
 
 export const Route = createFileRoute("/datasets")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
@@ -57,8 +58,9 @@ function DatasetsPage() {
 
   return (
     <>
-      <PageHeader title="Datasets" description="Versioned evaluation datasets and their splits."
+      <PageHeader title="Datasets" description="Discover public Hugging Face datasets and manage your local dataset registry."
         actions={<DatasetDialog trigger={<Button size="sm"><Plus className="size-3.5" />Register dataset</Button>} />} />
+      <HuggingFaceHub kind="datasets" />
       <div className="mb-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_200px_160px]">
         <Input placeholder="Search datasets…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search datasets" className="h-9" />
         <Select value={task} onValueChange={setTask}>
