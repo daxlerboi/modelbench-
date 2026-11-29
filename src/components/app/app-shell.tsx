@@ -18,7 +18,7 @@ const NAV = [
   { title: "Overview", url: "/", icon: LayoutDashboard },
   { title: "Experiments", url: "/experiments", icon: FlaskConical },
   { title: "Compare", url: "/compare", icon: GitCompare },
-  { title: "Models", url: "/models", icon: Boxes },
+  { title: "Model Hub", url: "/models", icon: Boxes },
   { title: "Datasets", url: "/datasets", icon: Database },
   { title: "Settings", url: "/settings", icon: Settings },
 ] as const;
