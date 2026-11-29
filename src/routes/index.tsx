@@ -4,7 +4,7 @@ import { ArrowRight, Boxes, Database, FlaskConical, Trophy } from "lucide-react"
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { EmptyState, Panel, fmtDate } from "@/components/app/page";
-import { DemoBadge, StatusBadge } from "@/components/app/status-badge";
+import { StatusBadge } from "@/components/app/status-badge";
 import { useStore } from "@/lib/store";
 import { bestF1 } from "@/lib/metrics";
 
@@ -43,33 +43,35 @@ function Overview() {
   const completed = experiments.filter((e) => e.status === "completed").length;
   const modelName = (id: string) => models.find((m) => m.id === id)?.name ?? "Unknown";
 
-  const trend = useMemo(() => experiments
+  const realExperiments = experiments.filter((e) => e.source !== "seed");
+  const realModels = models.filter((m) => !m.id.startsWith("mdl-"));
+  const trend = useMemo(() => realExperiments
     .filter((e) => e.status === "completed" || e.status === "running")
     .slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt))
     .map((e) => ({ date: fmtDate(e.createdAt).replace(/, \d{4}$/, ""), name: e.name, f1: e.metrics.f1, accuracy: e.metrics.accuracy })), [experiments]);
 
-  const leaderboard = useMemo(() => models.map((m) => {
-    const runs = experiments.filter((e) => e.modelId === m.id && e.status === "completed");
+  const leaderboard = useMemo(() => realModels.map((m) => {
+    const runs = realExperiments.filter((e) => e.modelId === m.id && e.status === "completed");
     const top = runs.reduce<typeof runs[number] | undefined>((b, r) => (!b || r.metrics.f1 > b.metrics.f1 ? r : b), undefined);
     return { m, runs: runs.length, top };
-  }).filter((x) => x.top).sort((a, b) => b.top!.metrics.f1 - a.top!.metrics.f1), [models, experiments]);
+  }).filter((x) => x.top).sort((a, b) => b.top!.metrics.f1 - a.top!.metrics.f1), [realModels, realExperiments]);
 
-  const recent = experiments.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6);
+  const recent = realExperiments.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6);
 
   return (
     <>
       <div className="mb-5 grid gap-3 sm:flex sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <div className="flex items-center gap-2"><h1 className="text-xl font-semibold tracking-tight">Overview</h1><DemoBadge /></div>
-          <p className="mt-1 text-sm text-muted-foreground">{state.settings.workspace} · all figures below come from seeded or manually entered demo records.</p>
+          <div className="flex items-center gap-2"><h1 className="text-xl font-semibold tracking-tight">Overview</h1></div>
+          <p className="mt-1 text-sm text-muted-foreground">{state.settings.workspace} · metrics are calculated from your recorded experiments.</p>
         </div>
         <Button size="sm" variant="outline" asChild><Link to="/compare">Compare runs</Link></Button>
       </div>
 
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Kpi label="Experiments" value={String(experiments.length)} sub={`${completed} completed`} icon={FlaskConical} />
-        <Kpi label="Registered models" value={String(models.length)} sub={`${models.filter((m) => m.status === "production").length} in production`} icon={Boxes} />
-        <Kpi label="Datasets" value={String(datasets.length)} sub={`${datasets.reduce((s, d) => s + d.rows, 0).toLocaleString("en-US")} total rows`} icon={Database} />
+        <Kpi label="Experiments" value={String(realExperiments.length)} sub={`${completed} completed`} icon={FlaskConical} />
+        <Kpi label="Registered models" value={String(realModels.length)} sub={`${realModels.filter((m) => m.status === "production").length} in production`} icon={Boxes} />
+        <Kpi label="Datasets" value={String(datasets.filter((d) => !d.id.startsWith("ds-")).length)} sub="Registered datasets" icon={Database} />
         <Kpi label="Best F1" value={best ? best.metrics.f1.toFixed(3) : "—"} sub={best ? best.name : "No completed runs"} icon={Trophy} />
       </div>
 
@@ -93,7 +95,7 @@ function Overview() {
         </Panel>
 
         <Panel title="Model leaderboard" action={<span className="text-xs text-muted-foreground">Best F1</span>}>
-          {leaderboard.length === 0 ? <p className="text-sm text-muted-foreground">No completed runs yet.</p> : (
+          {leaderboard.length === 0 ? <p className="text-sm text-muted-foreground">No real benchmark results yet. Run an experiment to populate this leaderboard.</p> : (
             <ol className="space-y-2">
               {leaderboard.map(({ m, runs, top }, i) => (
                 <li key={m.id} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2">
@@ -112,7 +114,7 @@ function Overview() {
 
         <Panel title="Recent activity" action={<Link to="/experiments" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">All experiments <ArrowRight className="size-3" /></Link>} className="lg:col-span-3">
           {recent.length === 0 ? (
-            <EmptyState title="No experiments yet" action={<Button size="sm" asChild><Link to="/experiments/new">New experiment</Link></Button>} />
+            <EmptyState title="No real experiment activity yet" description="Your imported models are registered, but benchmark results appear here only after you run an experiment." action={<Button size="sm" asChild><Link to="/experiments/new">New experiment</Link></Button>} />
           ) : (
             <ul className="divide-y">
               {recent.map((e) => (
