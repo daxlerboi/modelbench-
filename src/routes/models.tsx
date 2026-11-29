@@ -13,6 +13,7 @@ import { ConfirmDelete } from "@/components/app/confirm-delete";
 import { SortHeader, compare, type SortState } from "@/components/app/sort";
 import { actions, useStore } from "@/lib/store";
 import { FRAMEWORKS, MODEL_STATUSES } from "@/lib/types";
+import { HuggingFaceHub } from "@/components/app/huggingface-hub";
 
 export const Route = createFileRoute("/models")({
   validateSearch: (s: Record<string, unknown>): { q?: string } => (typeof s["q"] === "string" ? { q: s["q"] } : {}),
@@ -63,8 +64,9 @@ function ModelsPage() {
 
   return (
     <>
-      <PageHeader title="Models" description="Registered model versions and their linked evaluation runs."
+      <PageHeader title="Model Hub & Registry" description="Discover public Hugging Face models and manage your registered model versions."
         actions={<ModelDialog trigger={<Button size="sm"><Plus className="size-3.5" />Register model</Button>} />} />
+      <HuggingFaceHub kind="models" />
       <div className="mb-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_180px_160px]">
         <Input placeholder="Search models…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search models" className="h-9" />
         <Select value={fw} onValueChange={setFw}>
